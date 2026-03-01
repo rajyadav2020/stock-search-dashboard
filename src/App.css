@@ -1,0 +1,424 @@
+/* src/App.css */
+/* Add this at line 1 of App.css */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Dark Theme Variables */
+body.dark-theme {
+  --bg-color: #0f172a;
+  --card-bg: #1e293b;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-color: #334155;
+}
+
+/* Header & Toggle Button Layout */
+.header-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.header-container h1 {
+  margin-bottom: 0;
+}
+
+.theme-toggle {
+position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  transition: all 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background-color: var(--border-color);
+}
+:root {
+  --primary-color: #2563eb;
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --error-color: #ef4444;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.dashboard-container {
+  width: 100%;
+  max-width: 600px;
+  padding: 2rem;
+  margin-top: 2rem;
+}
+
+h1 {
+  text-align: center;
+  color: var(--text-main);
+  margin-bottom: 2rem;
+}
+
+/* Search Bar */
+.search-container {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 2rem;
+}
+
+.search-input {
+  width: 100%; /* Forces it to stay inside the container */
+  padding: 1rem;
+  font-size: 1rem;
+  border: 1px solid var(--border-color);
+  border-color: springgreen;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s;
+  background-color: var(--card-bg); /* Adapts to dark/light mode */
+  color: var(--text-main); /* Adapts to dark/light mode */
+}
+
+.search-input:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.search-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+}
+
+/* Stock Card */
+.stock-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.stock-header {
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+}
+
+.stock-header h2 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.5rem;
+}
+
+.current-price {
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--primary-color);
+  margin: 0;
+}
+
+.stock-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat-box {
+  background: var(--bg-color);
+  padding: 1rem;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.stat-value {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.last-updated {
+  text-align: right;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Utilities */
+.loader {
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.error-message {
+  background-color: #fef2f2;
+  color: var(--error-color);
+  padding: 1rem;
+  border-radius: 8px;
+  text-align: center;
+  border: 1px solid #fecaca;
+}
+
+
+
+
+
+
+/* Recent Searches */
+.recent-searches {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.recent-label {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.recent-chip {
+  background-color: #e2e8f0;
+  border: none;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.recent-chip:hover {
+  background-color: #cbd5e1;
+}
+
+
+
+
+
+
+
+/* Skeleton Loader */
+.skeleton {
+  background: #e2e8f0;
+  border-radius: 4px;
+  animation: pulse 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+.skeleton-title {
+  height: 28px;
+  width: 50%;
+  margin-bottom: 12px;
+}
+
+.skeleton-price {
+  height: 36px;
+  width: 30%;
+}
+
+.skeleton-label {
+  height: 16px;
+  width: 40%;
+  margin: 0 auto 8px auto;
+}
+
+.skeleton-value {
+  height: 24px;
+  width: 60%;
+  margin: 0 auto;
+}
+
+.skeleton-footer {
+  height: 14px;
+  width: 35%;
+  margin-left: auto;
+}
+
+
+
+/* Dynamic Price Colors */
+.price-high {
+  color: #16a34a !important; /* A nice, readable green */
+}
+
+.price-low {
+  color: #dc2626 !important; /* A clear, readable red */
+}
+
+
+/* Feature: Orange text for recent searches in dark mode */
+/* Feature: Orange text for recent searches in dark mode */
+body.dark-theme .recent-chip {
+  background-color: #334155; /* Makes the chip dark gray instead of light gray */
+  color: #f97316; /* Vibrant orange */
+  font-weight: 500; 
+}
+
+body.dark-theme .recent-chip:hover {
+  background-color: #475569; /* Slightly lighter gray on hover */
+}
+
+
+/* Update Stats to a 4-box grid */
+.stock-stats {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media (min-width: 480px) {
+  .stock-stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* History Table Styles */
+.history-section {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--border-color);
+  padding-top: 1.5rem;
+}
+
+.history-title {
+  font-size: 1.125rem;
+  margin-top: 0;
+  margin-bottom: 1rem;
+  color: var(--text-main);
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.history-table th, 
+.history-table td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-main);
+}
+
+.history-table th {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.history-table tr:last-child td {
+  border-bottom: none;
+}
+
+
+
+
+/* =========================================
+   Mobile Responsiveness (Smartphones)
+   ========================================= */
+@media (max-width: 640px) {
+  /* Reduce main container padding so it doesn't waste screen space */
+  .dashboard-container {
+    padding: 1rem;
+    margin-top: 1rem;
+  }
+
+  /* Shrink the main title and adjust the header to prevent overlap */
+  .header-container {
+    margin-bottom: 1.5rem;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+    margin-top: 0.5rem;
+  }
+
+  /* Make the dark mode toggle slightly smaller and tuck it into the corner */
+  .theme-toggle {
+    top: 1rem;
+    right: 1rem;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  /* Scale down the search input */
+  .search-input {
+    padding: 0.8rem;
+    font-size: 0.9rem;
+  }
+
+  /* Reduce padding inside the stock card */
+  .stock-card {
+    padding: 1.25rem;
+  }
+
+  /* Scale down stock name and price */
+  .stock-header h2 {
+    font-size: 1.25rem;
+  }
+
+  .current-price {
+    font-size: 1.75rem;
+  }
+
+  /* Tweak the stats grid for mobile */
+  .stock-stats {
+    gap: 0.5rem;
+  }
+
+  .stat-box {
+    padding: 0.5rem;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+  }
+
+  .stat-value {
+    font-size: 0.9rem;
+  }
+
+  /* Make the history table compact */
+  .history-section {
+    padding-top: 1rem;
+    margin-top: 1rem;
+  }
+
+  .history-title {
+    font-size: 1rem;
+  }
+
+  .history-table th, 
+  .history-table td {
+    padding: 0.5rem;
+    font-size: 0.75rem;
+  }
+}
